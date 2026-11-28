@@ -179,7 +179,7 @@ Design the minimum relational model required by the approved enquiry workflow. T
 
 ### Task 2.3 — Enquiry Schemas and API Contract
 
-**Status:** Not Started  
+**Status:** Completed  
 **Depends on:** Tasks 2.1 and 2.2
 
 Define the public API contract and implement the corresponding Pydantic schemas.
@@ -197,13 +197,13 @@ Define the public API contract and implement the corresponding Pydantic schemas.
 
 **Acceptance Criteria:**
 
-- [ ] Request and response fields and their validation rules are explicit and approved.
-- [ ] URL paths, JSON naming, pagination, and error contracts follow ADR-001.
-- [ ] Unsupported filters, sort fields, and invalid query values have defined rejection behavior.
-- [ ] Partial updates have clearly defined semantics.
-- [ ] Schema-level tests cover meaningful valid, invalid, and boundary inputs.
+- [x] Request and response fields and their validation rules are explicit and approved.
+- [x] URL paths, JSON naming, pagination, and error contracts follow ADR-001.
+- [x] Unsupported filters, sort fields, and invalid query values have defined rejection behavior.
+- [x] Partial updates have clearly defined semantics.
+- [x] Schema-level tests cover meaningful valid, invalid, and boundary inputs.
 
-**Verification:** Review the API contract and run schema-level tests. Verify generated OpenAPI and actual HTTP behavior in Task 2.7, after the routes exist.
+**Verification:** API contract reviewed, schema-level tests run successfully, and generated OpenAPI/actual HTTP behavior deferred to Task 2.7 as planned.
 
 ---
 
@@ -429,7 +429,7 @@ Development and test databases and credentials must remain separate. Use the exi
 |---|---|---|
 | 2.1 | Enquiry Domain Discovery and Business Rules | Completed |
 | 2.2 | Enquiry Data Model and ERD | Completed |
-| 2.3 | Enquiry Schemas and API Contract | Not Started |
+| 2.3 | Enquiry Schemas and API Contract | Completed |
 | 2.4 | Enquiry Model, Alembic Migration, and Database Integration | Not Started |
 | 2.5 | Enquiry Repository | Not Started |
 | 2.6 | Enquiry Service and Business Rules | Not Started |
@@ -437,9 +437,9 @@ Development and test databases and credentials must remain separate. Use the exi
 | 2.8 | Enquiry Testing and Failure-Scenario Coverage | Not Started |
 | 2.9 | Documentation, Review, and Phase Closure | Not Started |
 
-**Next Task:** 2.3 — Enquiry Schemas and API Contract  
-**Current Active Task:** 2.3 — awaiting planning and approval.  
-**Completed Tasks:** 2/9
+**Next Task:** 2.4 — Enquiry Model, Alembic Migration, and Database Integration  
+**Current Active Task:** 2.4 — awaiting planning and approval.  
+**Completed Tasks:** 3/9
 
 ---
 
