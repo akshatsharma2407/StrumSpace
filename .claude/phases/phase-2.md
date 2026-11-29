@@ -209,7 +209,7 @@ Define the public API contract and implement the corresponding Pydantic schemas.
 
 ### Task 2.4 — Enquiry Model, Alembic Migration, and Database Integration
 
-**Status:** Not Started  
+**Status:** Completed
 **Depends on:** Tasks 2.2 and 2.3
 
 Implement the approved database design using the existing Phase 1 SQLAlchemy and Alembic infrastructure.
@@ -228,14 +228,14 @@ Implement the approved database design using the existing Phase 1 SQLAlchemy and
 
 **Acceptance Criteria:**
 
-- [ ] The model and reviewed migration match the approved database design.
-- [ ] The migration upgrades successfully against the isolated test database.
-- [ ] Valid records persist and reload correctly; relevant constraints reject invalid records.
-- [ ] Downgrade and re-upgrade work on the test database and affect only the intended objects.
-- [ ] The approved migration is applied successfully to the development database.
-- [ ] Both databases use the same migration history with independent revision states.
-- [ ] Test setup is protected against accidental use of the development database.
-- [ ] Migration setup and execution commands are documented.
+- [x] The model and reviewed migration match the approved database design.
+- [x] The migration upgrades successfully against the isolated test database.
+- [x] Valid records persist and reload correctly; relevant constraints reject invalid records.
+- [x] Downgrade and re-upgrade work on the test database and affect only the intended objects.
+- [x] The approved migration is applied successfully to the development database.
+- [x] Both databases use the same migration history with independent revision states.
+- [x] Test setup is protected against accidental use of the development database.
+- [x] Migration setup and execution commands are documented.
 
 **Verification:** Inspect the migration and actual schema, run focused database tests, and verify Alembic revision state in both databases. Perform downgrade verification only against the isolated test database.
 
@@ -437,9 +437,9 @@ Development and test databases and credentials must remain separate. Use the exi
 | 2.8 | Enquiry Testing and Failure-Scenario Coverage | Not Started |
 | 2.9 | Documentation, Review, and Phase Closure | Not Started |
 
-**Next Task:** 2.4 — Enquiry Model, Alembic Migration, and Database Integration  
-**Current Active Task:** 2.4 — awaiting planning and approval.  
-**Completed Tasks:** 3/9
+**Next Task:** 2.5 — Enquiry Repository
+**Current Active Task:** 2.5 — awaiting planning and approval.
+**Completed Tasks:** 4/9
 
 ---
 

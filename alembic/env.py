@@ -1,3 +1,4 @@
+import os
 from logging.config import fileConfig
 
 from alembic import context
@@ -7,6 +8,8 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from app.db.base import Base
 from app.db.engine import build_database_url
+from app.modules.enquiries import models as _enquiry_models  # noqa: F401
+from app.core.config import TestDatabaseSettings, settings
 
 
 config = context.config
@@ -14,7 +17,19 @@ config = context.config
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-database_url = build_database_url().render_as_string(hide_password=False)
+use_test_database = os.getenv("STRUMSPACE_ALEMBIC_TARGET", "development").lower() == "test"
+if use_test_database:
+    test_settings = TestDatabaseSettings()
+    if (
+        test_settings.database_name == settings.database_name
+        or test_settings.database_user == settings.database_user
+    ):
+        raise RuntimeError("Alembic test target must differ from the development database and user")
+    migration_settings = test_settings
+else:
+    migration_settings = settings
+
+database_url = build_database_url(migration_settings).render_as_string(hide_password=False)
 config.set_main_option("sqlalchemy.url", database_url.replace("%", "%%"))
 target_metadata = Base.metadata
 
