@@ -55,6 +55,16 @@ async def db_session(
 
 
 @pytest.fixture
+async def clean_enquiries(db_session: AsyncSession) -> AsyncIterator[None]:
+    await db_session.execute(text("DELETE FROM enquiries"))
+    await db_session.commit()
+    yield
+    await db_session.rollback()
+    await db_session.execute(text("DELETE FROM enquiries"))
+    await db_session.commit()
+
+
+@pytest.fixture
 async def async_client() -> AsyncIterator[AsyncClient]:
     transport = ASGITransport(app=app)
     async with AsyncClient(transport=transport, base_url="http://test") as client:
