@@ -1,21 +1,11 @@
 from datetime import datetime
 
 import pytest
-from sqlalchemy import select, text
+from sqlalchemy import select
 from sqlalchemy.exc import DBAPIError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.modules.enquiries.models import Enquiry, EnquiryStatus, ExperienceLevel
-
-
-@pytest.fixture
-async def clean_enquiries(db_session: AsyncSession):
-    await db_session.execute(text("DELETE FROM enquiries"))
-    await db_session.commit()
-    yield
-    await db_session.rollback()
-    await db_session.execute(text("DELETE FROM enquiries"))
-    await db_session.commit()
 
 
 async def test_enquiry_persists_with_defaults(

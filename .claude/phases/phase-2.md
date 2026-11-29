@@ -243,7 +243,7 @@ Implement the approved database design using the existing Phase 1 SQLAlchemy and
 
 ### Task 2.5 — Enquiry Repository
 
-**Status:** Not Started  
+**Status:** Completed
 **Depends on:** Task 2.4
 
 Implement focused asynchronous persistence operations for enquiries.
@@ -260,12 +260,12 @@ Implement focused asynchronous persistence operations for enquiries.
 
 **Acceptance Criteria:**
 
-- [ ] Repository operations use asynchronous SQLAlchemy APIs correctly.
-- [ ] Queries return the expected records, counts, and deterministic ordering.
-- [ ] Filters, search, and pagination behave correctly, including empty results and boundaries.
-- [ ] Duplicate lookup matches the approved business policy.
-- [ ] Repository operations follow the agreed transaction ownership model.
-- [ ] Focused repository integration tests pass against MySQL.
+- [x] Repository operations use asynchronous SQLAlchemy APIs correctly.
+- [x] Queries return the expected records, counts, and deterministic ordering.
+- [x] Filters, search, and pagination behave correctly, including empty results and boundaries.
+- [x] Duplicate lookup matches the approved business policy.
+- [x] Repository operations follow the agreed transaction ownership model.
+- [x] Focused repository integration tests pass against MySQL.
 
 **Verification:** Run repository integration tests against the isolated test database and inspect query behavior where necessary.
 
@@ -430,16 +430,16 @@ Development and test databases and credentials must remain separate. Use the exi
 | 2.1 | Enquiry Domain Discovery and Business Rules | Completed |
 | 2.2 | Enquiry Data Model and ERD | Completed |
 | 2.3 | Enquiry Schemas and API Contract | Completed |
-| 2.4 | Enquiry Model, Alembic Migration, and Database Integration | Not Started |
-| 2.5 | Enquiry Repository | Not Started |
+| 2.4 | Enquiry Model, Alembic Migration, and Database Integration | Completed |
+| 2.5 | Enquiry Repository | Completed |
 | 2.6 | Enquiry Service and Business Rules | Not Started |
 | 2.7 | Enquiry API Routes and Router Integration | Not Started |
 | 2.8 | Enquiry Testing and Failure-Scenario Coverage | Not Started |
 | 2.9 | Documentation, Review, and Phase Closure | Not Started |
 
-**Next Task:** 2.5 — Enquiry Repository
-**Current Active Task:** 2.5 — awaiting planning and approval.
-**Completed Tasks:** 4/9
+**Next Task:** 2.6 — Enquiry Service and Business Rules
+**Current Active Task:** 2.6 — awaiting planning and approval.
+**Completed Tasks:** 5/9
 
 ---
 
