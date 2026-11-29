@@ -143,7 +143,7 @@ Immediately before creation, recheck that:
 
 - The active branch is `master`.
 - The working tree is clean.
-- `master` is still synchronized with `master`.
+- `master` is still synchronized with  `origin/master`.
 - The approved name remains available locally and remotely.
 
 If anything changed, return to the relevant check and approval step.
