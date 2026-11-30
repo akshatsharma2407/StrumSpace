@@ -273,33 +273,42 @@ Implement focused asynchronous persistence operations for enquiries.
 
 ### Task 2.6 — Enquiry Service and Business Rules
 
-**Status:** Started 
+**Status:** Started  
 **Depends on:** Tasks 2.1 and 2.5
 
 Implement the approved business workflows independently of HTTP details.
 
 **Scope:**
 
-- Implement enquiry creation, normalization, and duplicate/repeated-enquiry handling.
+- Implement enquiry creation, normalization, and repeated-enquiry detection and handling.
+  - repeated enquiery detection means 
+    1. Detection: Check whether enquiries already exist with the same phone number.
+    2. Handling: Allow the visitor to update an eligible existing enquiry or intentionally create a new one.
+    3. Prevention: We are not preventing duplicate phone numbers.
+- Allow multiple independent enquiries associated with the same phone number.
 - Implement retrieval and listing orchestration.
-- Implement partial updates, allowed status transitions, and restricted-field rules.
+- Implement partial updates and restricted-field rules.
+- Allow internal members to change an enquiry to any valid status without enforcing a fixed transition sequence.
+- Enforce the restriction that visitors cannot update closed enquiries.
 - Establish explicit transaction boundaries consistent with the database session management implemented in Phase 1.
 - Keep multi-step writes atomic and handle rollback correctly.
-- Enforce database-backed integrity rules and handle relevant uniqueness races or concurrent updates according to the approved policy.
+- Enforce approved database integrity rules.
 - Translate expected failures into safe, standardized application exceptions.
 - Keep trial booking and student conversion outside this service.
 
 **Acceptance Criteria:**
 
-- [ ] Approved business rules and status transitions are enforced consistently.
-- [ ] Duplicate/repeated enquiries produce the approved outcome.
+- [ ] Approved business rules are enforced consistently.
+- [ ] Existing enquiries can be detected without preventing new enquiry creation.
+- [ ] Multiple enquiries with the same phone number are permitted.
 - [ ] Retrieve and update operations handle missing records consistently.
-- [ ] Invalid updates and transitions produce the agreed application errors.
+- [ ] Invalid status values and restricted updates produce the agreed application errors.
+- [ ] Internal status changes are not restricted by a fixed transition sequence.
 - [ ] Multi-step writes are atomic and roll back on failure.
-- [ ] Relevant database conflicts and concurrent operations preserve the approved integrity rules without leaking internals.
+- [ ] Database conflicts are handled without exposing internal implementation details.
 - [ ] Focused service unit tests pass.
 
-**Verification:** Run service tests for approved rules and relevant failure scenarios; verify actual transaction and concurrency behavior using database integration tests where needed.
+**Verification:** Run service tests for approved business rules and relevant failure scenarios. Verify transaction behaviour using database integration tests where needed.
 
 ---
 
