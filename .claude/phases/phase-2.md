@@ -273,7 +273,7 @@ Implement focused asynchronous persistence operations for enquiries.
 
 ### Task 2.6 — Enquiry Service and Business Rules
 
-**Status:** Not Started  
+**Status:** Started 
 **Depends on:** Tasks 2.1 and 2.5
 
 Implement the approved business workflows independently of HTTP details.
