@@ -19,11 +19,11 @@ from app.modules.enquiries.schemas import (
 )
 
 IST = ZoneInfo("Asia/Kolkata")
-_PHONE_PATTERN = re.compile(r"^(?:\\+91)?([6-9][0-9]{9})$")
+_PHONE_PATTERN = re.compile(r"^(?:\+91)?([6-9][0-9]{9})$")
 
 
 def _normalize_phone_number(phone_number: str) -> str:
-    compact = re.sub(r"\\s+", "", phone_number.strip())
+    compact = re.sub(r"\s+", "", phone_number.strip())
     match = _PHONE_PATTERN.fullmatch(compact)
     if match is None:
         raise ValueError("Enter a valid Indian mobile number")
