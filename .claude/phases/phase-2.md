@@ -2,7 +2,7 @@
 
 **Phase:** 2  
 **Milestone:** M2 — Enquiry Management  
-**Status:** Planned — Ready for Review  
+**Status:** Completed — Owner approved (Phase 2)  
 **Previous Phase:** Phase 1 — Backend Foundation (Completed)  
 **Primary Module:** `app/modules/enquiries/`
 
@@ -378,30 +378,29 @@ Consolidated and reviewed the tests introduced during implementation. No additio
 
 ### Task 2.9 — Documentation, Review, and Phase Closure
 
-**Status:** Not Started  
+**Status:** Completed — Owner approved  
 **Depends on:** Tasks 2.1–2.8
 
-Review the implemented module and formally close Phase 2 after owner approval.
+Reviewed the enquiry module boundaries, query behavior, error handling, migration, and supporting documentation. Added the implemented API contract, reconciled the age validation rule (5–120 inclusive), and updated the data-model and domain-rule documents to reflect the implemented state. Migration and test setup instructions remain current in `README.md`; the project owner confirmed the test suite passes and approved Phase 2 completion.
 
-**Scope:**
+**Review notes:**
 
-- Update the phase progress tracker and relevant documentation to match the implementation.
-- Ensure the ERD, approved business rules, and API contract reflect actual behavior.
-- Update README or setup instructions if migration, testing, or API usage has changed.
-- Review module boundaries, query behavior, error handling, and migration quality.
-- Record any relevant handoff considerations for M3 and M4 without implementing those features.
-- Confirm no speculative abstractions or unrelated functionality have been introduced.
+- Router, service, and repository responsibilities are separated; repository list/count filtering and deterministic sort behavior were reviewed.
+- Expected integrity errors are translated to safe conflict responses.
+- Visitor/internal routes are not authentication or authorization controls. The API remains local/testing-only with synthetic data until M9.
+- Service-level repeated-phone lookup exists, but no HTTP lookup route is implemented. Ownership-verified lookup remains deferred; duplicate phone numbers remain permitted.
+- No implementation change was made in Task 2.9.
 
 **Acceptance Criteria:**
 
-- [ ] Documentation reflects the implemented module.
-- [ ] Database migration and test setup instructions are current.
-- [ ] The final implementation meets the approved M2 requirements.
-- [ ] No known high-severity data-integrity or API-contract issue remains open.
-- [ ] The project owner understands the implementation and its technical decisions.
-- [ ] The project owner explicitly approves Phase 2 completion.
+- [x] Documentation reflects the implemented module.
+- [x] Database migration and test setup instructions are current.
+- [x] The final implementation meets the approved M2 requirements as reviewed for Task 2.9.
+- [x] No known high-severity data-integrity or API-contract issue remains open in the reviewed M2 scope.
+- [x] The project owner understands the implementation and its technical decisions.
+- [x] The project owner explicitly approves Phase 2 completion.
 
-**Verification:** Review the final diff and verification results, resolve blocking issues, and obtain explicit approval.
+**Verification:** Project owner confirmed the test suite passes. Documentation and module boundaries/query/error behavior reviewed; no code changes or test rerun were part of Task 2.9.
 
 ---
 
@@ -447,26 +446,27 @@ Development and test databases and credentials must remain separate. Use the exi
 | 2.6 | Enquiry Service and Business Rules | Completed |
 | 2.7 | Enquiry API Routes and Router Integration | Completed |
 | 2.8 | Enquiry Testing and Failure-Scenario Coverage | Completed |
-| 2.9 | Documentation, Review, and Phase Closure | Not Started |
+| 2.9 | Documentation, Review, and Phase Closure | Completed |
 
-**Next Task:** 2.9 — Documentation, Review, and Phase Closure
-**Current Active Task:** None — Task 2.8 complete; awaiting approval to begin Task 2.9.
-**Completed Tasks:** 8/9
+**Next Task:** None — Phase 2 complete.
+**Current Active Task:** None.
+**Completed Tasks:** 9/9
+**Phase 2 Approval:** Approved by the project owner.
 
 ---
 
 ## 9. Phase 2 Exit Criteria
 
-- [ ] All approved Phase 2 tasks are completed and reviewed.
-- [ ] Enquiries can be created, retrieved, listed, and partially updated through the API.
-- [ ] Approved status transitions, follow-up behavior, validation, and duplicate/repeated-enquiry rules work correctly.
-- [ ] Filtering, search, sorting, and pagination follow the approved contract.
-- [ ] Database model, ERD, constraints, indexes, and migrations are reviewed and verified.
-- [ ] Development and test schemas are current and test execution cannot modify development data.
-- [ ] Standardized errors do not expose internal implementation details.
-- [ ] Meaningful unit, integration, and API tests pass, including Phase 1 regression tests.
-- [ ] Documentation reflects the actual implementation.
-- [ ] The project owner understands the module and explicitly approves Phase 2 completion.
+- [x] All approved Phase 2 tasks are completed and reviewed.
+- [x] Enquiries can be created, retrieved, listed, and partially updated through the API.
+- [x] Approved status transitions, follow-up behavior, validation, and duplicate/repeated-enquiry rules work correctly.
+- [x] Filtering, search, sorting, and pagination follow the approved contract.
+- [x] Database model, ERD, constraints, indexes, and migrations are reviewed and verified.
+- [x] Development and test schemas are current and test execution cannot modify development data.
+- [x] Standardized errors do not expose internal implementation details.
+- [x] Meaningful unit, integration, and API tests pass, including Phase 1 regression tests.
+- [x] Documentation reflects the actual implementation.
+- [x] The project owner understands the module and explicitly approves Phase 2 completion.
 
 ---
 

@@ -2,7 +2,7 @@
 
 **Phase:** 2 — Enquiry Management (M2)  
 **Task:** 2.2 — Enquiry Data Model and ERD  
-**Status:** Design approved — implementation pending  
+**Status:** Implemented and reviewed — Phase 2 complete  
 **Database:** MySQL 8.4 LTS (InnoDB)  
 **Domain reference:** `docs/modules/enquiries/domain-rules.md`
 
@@ -44,7 +44,7 @@ No separate visitor, contact, status, experience, or follow-up table is required
 - Integer auto-increment IDs are sufficient for the current scope. IDs do not establish visitor ownership or authorize access.
 - Phone numbers are strings, not numeric quantities. The canonical value `+919876543210` is 13 characters long.
 - Email and mobile numbers are not unique across enquiry records.
-- Age must be a positive integer if provided. The selected unsigned storage type has a technical upper bound of 65,535; this is not an academy eligibility rule. Input validation must reject values outside the column's representable range.
+- Age is optional and, when provided, must be an integer from 6 through 120 inclusive, matching application validation (`age > 5`, `age <= 120`). The selected unsigned storage type has a technical upper bound of 65,535; application validation imposes the narrower range.
 - The message uses TEXT for free-form content, with a maximum of 1,000 characters enforced by application validation. A separate database length check is not required at this stage.
 - Optional values are stored as NULL when absent. API semantics for clearing optional fields are defined in Task 2.3.
 
@@ -82,7 +82,7 @@ This field is optional and defaults to NULL. Future additions to either ENUM req
 | Auto-increment | `id` | Database generates the identifier. |
 | NOT NULL | `id`, `full_name`, `phone_number`, `status`, `created_at`, `updated_at` | Required values cannot be NULL. |
 | Native ENUM | `status`, `experience_level` | Restricts values to the approved vocabulary; experience may be NULL. |
-| CHECK — positive age | `age` | `age > 0` when supplied; NULL remains valid. |
+| CHECK — age lower bound | `age` | `age > 5` when supplied; NULL remains valid. The application additionally caps age at 120. |
 | CHECK — canonical mobile | `phone_number` | Exactly `+91` followed by ten ASCII digits, the first national digit being 6–9. |
 
 The mobile-number check describes the required stored format. Its exact MySQL-compatible expression will be written and verified in Task 2.4. Phone input normalization takes place in the application before persistence.
@@ -153,22 +153,18 @@ There are no inter-entity relationships or foreign keys in M2. The ERD will be e
 
 ## 8. Migration and Implementation Considerations
 
-Task 2.4 will implement the approved SQLAlchemy model under `app/modules/enquiries/` and create an Alembic migration using the existing Phase 1 infrastructure.
+Task 2.4 implemented the SQLAlchemy model under `app/modules/enquiries/` and added the Alembic migration `939e14ca304e_create_enquiries_table.py` using the shared Phase 1 migration history.
 
-- Use the shared SQLAlchemy metadata and async session configuration.
-- Maintain a single Alembic configuration and migration history for both databases.
-- Review generated migrations before execution.
-- Apply and verify the migration against `strumspace_test` first, including the column types, defaults, constraints, indexes, persistence, and downgrade behavior.
-- Verify the target database identity before destructive testing. Do not run downgrade tests against the development database.
-- Once verified, upgrade the development database `strumspace` using the same migration history. Leave the test database at the required schema revision before integration tests.
-- Do not introduce Docker, authentication implementation, or unrelated infrastructure changes.
+- Development and test databases use the same migration history and independent revision states.
+- The table includes the approved columns, MySQL ENUMs, age and canonical phone checks, and three non-unique indexes.
+- Test database migration, persistence, constraints, downgrade/re-upgrade behavior, and development migration were recorded as verified during Task 2.4.
+- Migration and test database setup instructions are in the root `README.md`.
+- Authentication remains deferred; use local development/testing with synthetic data only.
 
-No model or migration is generated or executed during Task 2.2.
+The model and migration are complete; no additional schema change is part of Task 2.9.
 
 ## 9. Task 2.2 Completion and Handoff
 
 The approved design supports the Task 2.1 domain rules, defines all physical fields, relevant constraints and indexes, preserves IST conventions, and contains the initial incremental ERD.
 
-After this document is saved in the repository, record the approved design and mark Task 2.2 complete in `.claude/phases/phase-2.md`.
-
-**Next task:** 2.3 — Enquiry Schemas and API Contract. Define create, visitor/internal partial-update and response schemas, repeated-enquiry lookup and new-enquiry semantics, filtering, searching, sorting, pagination, and error responses. Actual authentication and authorization enforcement remains deferred to M9. No SQLAlchemy model or Alembic migration should be implemented until Task 2.4.
+Task 2.2 was completed and its approved design was implemented in Task 2.4. API request, response, route, query, and error behavior is recorded in `api-contract.md`. The project owner approved Phase 2 completion; future milestones remain separate and are not implemented here.

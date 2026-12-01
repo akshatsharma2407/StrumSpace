@@ -2,7 +2,7 @@
 
 **Phase:** 2 — Enquiry Management (M2)  
 **Task:** 2.1 — Enquiry Domain Discovery and Business Rules  
-**Status:** Agreed business requirements — ready for Task 2.2
+**Status:** Approved and implemented — Phase 2 complete
 
 ---
 
@@ -88,7 +88,7 @@ A repeated enquiry occurs when a visitor submits or attempts to submit enquiry i
 - No separate parent/guardian or household entity is required for M2.
 - Creating a new enquiry is distinct from reopening an existing enquiry. A new enquiry begins with `NEW`; previous records remain unchanged.
 
-The exact API contract for lookup and explicit new-enquiry submission will be defined in Task 2.3. Accidental duplicate submissions caused by retries or repeated requests are a separate technical concern from intentionally creating another enquiry; the handling mechanism, if required, will be reviewed during implementation rather than imposing phone-number uniqueness.
+The implemented service supports normalized phone-number lookup, but no HTTP lookup route is included in M2. Phone-number duplicates are permitted; repeated-enquiry ownership and public lookup remain deferred until authentication/authorization and a reviewed API contract are in place. Accidental duplicate submissions caused by retries are distinct from intentionally creating another enquiry.
 
 ---
 
@@ -164,8 +164,7 @@ No separate follow-up entity, communication history, internal notes, automatic r
 ### 7.4 Age
 
 - Optional.
-- Must be a positive integer when supplied.
-- No additional age eligibility restriction has been agreed for M2.
+- Must be an integer from 6 through 120 inclusive when supplied; this matches the implemented schema validation (`age > 5`, `age <= 120`).
 
 ### 7.5 Experience level
 
@@ -260,12 +259,6 @@ The following are outside the current scope:
 
 ## 11. Handoff to Task 2.2
 
-The approved business rules in this document are the basis for the enquiry data model and ERD.
+These approved business rules are implemented for M2. The physical schema and ERD are documented in `data-model.md`; request, response, route, query, and error behavior are documented in `api-contract.md`. Application and database validation both enforce the approved age range of 5–120 inclusive. Visitor/internal routes are not production authorization boundaries: authentication, ownership verification, and authorization remain deferred to M9. M3 trial booking and M4 student conversion remain out of scope.
 
-During Task 2.2, define the minimum database structure required to support these rules, including column names and types, nullability, defaults, constraints, indexes, status representation, and timestamp handling. In particular, support normalized phone-number lookup without imposing uniqueness on the phone number.
-
-Use the existing MySQL 8.4, asynchronous SQLAlchemy, Alembic, and isolated test database foundation. Do not create speculative entities for future milestones.
-
-During Task 2.3, define the API schemas, lookup and submission contracts, visitor-managed and internal-team-managed fields, error behavior, and collection query parameters. Any unresolved implementation detail must be reviewed before it becomes a new business rule.
-
-This document does not authorize implementation of subsequent tasks without the project owner's approval.
+Phase 2 documentation and implementation were reviewed and the project owner has approved Phase 2 completion.
