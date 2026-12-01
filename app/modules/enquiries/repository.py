@@ -40,6 +40,7 @@ class EnquiryRepository:
         )
         self.session.add(enquiry)
         await self.session.flush()
+        await self.session.refresh(enquiry)
         return enquiry
 
     async def get_by_id(self, enquiry_id: int) -> Enquiry | None:

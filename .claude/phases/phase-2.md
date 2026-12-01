@@ -314,7 +314,7 @@ Implement the approved business workflows independently of HTTP details.
 
 ### Task 2.7 — Enquiry API Routes and Router Integration
 
-**Status:** Not Started  
+**Status:** Completed  
 **Depends on:** Tasks 2.3 and 2.6
 
 Expose the approved enquiry functionality through the versioned FastAPI application.
@@ -331,15 +331,20 @@ Expose the approved enquiry functionality through the versioned FastAPI applicat
 
 **Acceptance Criteria:**
 
-- [ ] All approved enquiry endpoints are accessible at their intended paths.
-- [ ] Successful HTTP responses and error responses match the API contract.
-- [ ] Filtering, search, sorting, and pagination work through the API.
-- [ ] Route handlers reuse the agreed module boundaries and dependencies.
-- [ ] OpenAPI documentation accurately describes the implemented API.
-- [ ] Existing health endpoint and foundation behavior remain unchanged.
-- [ ] Focused API integration tests pass using HTTPX.
+- [x] All approved enquiry endpoints are accessible at their intended paths.
+- [x] Successful HTTP responses and error responses match the API contract.
+- [x] Filtering, search, sorting, and pagination work through the API.
+- [x] Route handlers reuse the agreed module boundaries and dependencies.
+- [x] OpenAPI documentation accurately describes the implemented API.
+- [x] Existing health endpoint and foundation behavior remain unchanged.
+- [x] Focused API integration tests pass using HTTPX.
 
-**Verification:** Run API tests, inspect Swagger/OpenAPI, and manually verify the principal workflows where useful.
+**Verification:** `pytest tests/` passed (47 tests). Generated OpenAPI was inspected and includes all enquiry routes and list query parameters. API tests verify primary visitor and internal workflows, standardized validation/not-found errors, closed-enquiry visitor update rejection, and listing/search/pagination behavior.
+
+**Implementation note:** Visitor routes return visitor response schemas and enforce closed-enquiry restrictions; internal routes are under `/api/v1/internal/enquiries` and expose internal follow-up fields and updates. Authentication/authorization remains deferred, so these routes are for local development/testing only and must not be publicly exposed or used with real prospective-student data.
+
+**Known limitation:** The approved API contract document referenced for Task 2.3 is not present at `docs/modules/enquiries/api-contract.md`; implementation was compared against the approved schemas, business rules, and ADR-001 conventions instead. Reconcile/record the route distinctions in the contract during Task 2.9 if required.
+
 
 ---
 
@@ -442,13 +447,13 @@ Development and test databases and credentials must remain separate. Use the exi
 | 2.4 | Enquiry Model, Alembic Migration, and Database Integration | Completed |
 | 2.5 | Enquiry Repository | Completed |
 | 2.6 | Enquiry Service and Business Rules | Completed |
-| 2.7 | Enquiry API Routes and Router Integration | Not Started |
+| 2.7 | Enquiry API Routes and Router Integration | Completed |
 | 2.8 | Enquiry Testing and Failure-Scenario Coverage | Not Started |
 | 2.9 | Documentation, Review, and Phase Closure | Not Started |
 
-**Next Task:** 2.7 — Enquiry API Routes and Router Integration
-**Current Active Task:** None — Task 2.6 complete; awaiting approval to begin Task 2.7.
-**Completed Tasks:** 6/9
+**Next Task:** 2.8 — Enquiry Testing and Failure-Scenario Coverage
+**Current Active Task:** None — Task 2.7 complete; awaiting approval to begin Task 2.8.
+**Completed Tasks:** 7/9
 
 ---
 

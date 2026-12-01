@@ -37,7 +37,7 @@ class EnquiryService:
         self.repository = EnquiryRepository(session)
 
     async def create(self, data: EnquiryCreate) -> Enquiry:
-        now = datetime.now(IST).replace(tzinfo=None)
+        now = datetime.now(IST).replace(tzinfo=None, microsecond=0)
         try:
             return await self.repository.create(
                 full_name=data.full_name,
