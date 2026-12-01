@@ -273,7 +273,7 @@ Implement focused asynchronous persistence operations for enquiries.
 
 ### Task 2.6 — Enquiry Service and Business Rules
 
-**Status:** Started  
+**Status:** Completed  
 **Depends on:** Tasks 2.1 and 2.5
 
 Implement the approved business workflows independently of HTTP details.
@@ -298,15 +298,15 @@ Implement the approved business workflows independently of HTTP details.
 
 **Acceptance Criteria:**
 
-- [ ] Approved business rules are enforced consistently.
-- [ ] Existing enquiries can be detected without preventing new enquiry creation.
-- [ ] Multiple enquiries with the same phone number are permitted.
-- [ ] Retrieve and update operations handle missing records consistently.
-- [ ] Invalid status values and restricted updates produce the agreed application errors.
-- [ ] Internal status changes are not restricted by a fixed transition sequence.
-- [ ] Multi-step writes are atomic and roll back on failure.
-- [ ] Database conflicts are handled without exposing internal implementation details.
-- [ ] Focused service unit tests pass.
+- [x] Approved business rules are enforced consistently.
+- [x] Existing enquiries can be detected without preventing new enquiry creation.
+- [x] Multiple enquiries with the same phone number are permitted.
+- [x] Retrieve and update operations handle missing records consistently.
+- [x] Invalid status values and restricted updates produce the agreed application errors.
+- [x] Internal status changes are not restricted by a fixed transition sequence.
+- [x] Multi-step writes are atomic and roll back on failure.
+- [x] Database conflicts are handled without exposing internal implementation details.
+- [x] Focused service unit tests pass.
 
 **Verification:** Run service tests for approved business rules and relevant failure scenarios. Verify transaction behaviour using database integration tests where needed.
 
@@ -441,14 +441,14 @@ Development and test databases and credentials must remain separate. Use the exi
 | 2.3 | Enquiry Schemas and API Contract | Completed |
 | 2.4 | Enquiry Model, Alembic Migration, and Database Integration | Completed |
 | 2.5 | Enquiry Repository | Completed |
-| 2.6 | Enquiry Service and Business Rules | Not Started |
+| 2.6 | Enquiry Service and Business Rules | Completed |
 | 2.7 | Enquiry API Routes and Router Integration | Not Started |
 | 2.8 | Enquiry Testing and Failure-Scenario Coverage | Not Started |
 | 2.9 | Documentation, Review, and Phase Closure | Not Started |
 
-**Next Task:** 2.6 — Enquiry Service and Business Rules
-**Current Active Task:** 2.6 — awaiting planning and approval.
-**Completed Tasks:** 5/9
+**Next Task:** 2.7 — Enquiry API Routes and Router Integration
+**Current Active Task:** None — Task 2.6 complete; awaiting approval to begin Task 2.7.
+**Completed Tasks:** 6/9
 
 ---
 
