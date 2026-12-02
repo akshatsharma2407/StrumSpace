@@ -46,7 +46,7 @@ The deferred security features must be reconsidered before opening the applicati
 
 ## Task 3.1 — Authentication Domain Rules and Requirements
 
-**Status:** Not Started  
+**Status:** Completed  
 **Depends on:** Phase 1 and Phase 2
 
 Define and finalize the authentication and authorization business rules before implementation.
@@ -68,11 +68,11 @@ Define and finalize the authentication and authorization business rules before i
 
 **Acceptance Criteria:**
 
-- [ ] Authentication workflows are documented and approved.
-- [ ] Token lifecycle and session behavior are clearly defined.
-- [ ] USER and ADMIN permissions are documented.
-- [ ] Enquiry ownership rules are approved.
-- [ ] Deferred features are explicitly documented.
+- [x] Authentication workflows are documented and approved.
+- [x] Token lifecycle and session behavior are clearly defined.
+- [x] USER and ADMIN permissions are documented.
+- [x] Enquiry ownership rules are approved.
+- [x] Deferred features are explicitly documented.
 
 **Verification:** Review and approve the authentication domain rules.
 
